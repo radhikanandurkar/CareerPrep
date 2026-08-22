@@ -1,0 +1,195 @@
+/* ============================================
+   CareerPrep — Resume Builder module
+   Reuses shared tokens/classes from theme.css
+   (card-cp, chip, form-control) and aptitude.css
+   (test-progress-track / test-progress-fill).
+   The preview panel mimics a printed page, so it
+   keeps a fixed light "paper" surface in both
+   light and dark mode — everything around it
+   (form, buttons, cards) follows the active theme.
+   ============================================ */
+
+/* ---------- Repeatable entry cards (education/projects/etc.) ---------- */
+.resume-entry-card {
+  background: var(--cp-bg-alt);
+  border: 1px solid var(--cp-border-hairline);
+  border-radius: var(--cp-radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.resume-entry-remove {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+}
+
+.resume-empty-hint {
+  background: var(--cp-bg-alt);
+  border: 1px dashed var(--cp-border-strong);
+  border-radius: var(--cp-radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--cp-text-muted);
+}
+
+/* ---------- Skills tag input ---------- */
+.resume-tag {
+  gap: 0.4rem;
+  padding-right: 0.5rem;
+}
+.resume-tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  line-height: 1;
+  padding: 0;
+}
+.resume-tag-remove:hover {
+  opacity: 1;
+}
+
+/* ---------- Live preview ---------- */
+.resume-preview-sticky {
+  position: sticky;
+  top: 1rem;
+}
+
+.resume-preview-frame {
+  background: var(--cp-surface-raised);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  box-shadow: var(--cp-shadow);
+  padding: 0.75rem;
+}
+
+.resume-preview-empty {
+  background: #ffffff;
+  border-radius: var(--cp-radius-sm);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.resume-preview-doc {
+  background: #ffffff;
+  color: #1f1f1f;
+  border-radius: var(--cp-radius-sm);
+  padding: 1.75rem 1.75rem 2rem;
+  font-family: var(--cp-font-body);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.resume-preview-header {
+  text-align: center;
+  border-bottom: 2px solid #1f1f1f;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+}
+.resume-preview-name {
+  font-family: var(--cp-font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #1f1f1f;
+}
+.resume-preview-contact {
+  font-size: 0.78rem;
+  color: #4a4a4a;
+  margin-bottom: 0;
+  word-break: break-word;
+}
+
+.resume-preview-section {
+  margin-bottom: 0.95rem;
+}
+.resume-preview-section:last-child {
+  margin-bottom: 0;
+}
+
+.resume-preview-heading {
+  font-family: var(--cp-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f1f1f;
+  border-bottom: 1px solid #cfcfcf;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.resume-preview-text {
+  color: #333333;
+  margin-bottom: 0.5rem;
+  white-space: pre-wrap;
+}
+
+.resume-preview-item {
+  margin-bottom: 0.65rem;
+}
+.resume-preview-item:last-child {
+  margin-bottom: 0;
+}
+.resume-preview-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.75rem;
+}
+.resume-preview-item-title {
+  font-weight: 600;
+  color: #1f1f1f;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.resume-preview-item-meta {
+  font-size: 0.78rem;
+  color: #5a5a5a;
+  white-space: nowrap;
+}
+
+.resume-preview-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #333333;
+}
+.resume-preview-list li {
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 991.98px) {
+  .resume-preview-sticky {
+    position: static;
+  }
+}
+
+/* ---------- Print / "download as PDF" ---------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resume-preview-printable,
+  #resume-preview-printable * {
+    visibility: visible;
+  }
+  #resume-preview-printable {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

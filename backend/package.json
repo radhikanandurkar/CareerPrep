@@ -1,0 +1,36 @@
+{
+  "name": "careerprep-backend",
+  "version": "1.0.0",
+  "description": "CareerPrep - College Placement Preparation Portal (Backend API)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed:companies": "node seed/seedCompanies.js",
+    "seed:companies:clear": "node seed/seedCompanies.js --clear",
+    "seed:progress": "node seed/seedProgress.js",
+    "seed:progress:reset": "node seed/seedProgress.js --reset",
+    "seed:questions": "node seed/seedQuestions.js",
+    "seed:questions:clear": "node seed/seedQuestions.js --clear",
+    "seed:coding": "node seed/seedCodingProblems.js",
+    "seed:coding:clear": "node seed/seedCodingProblems.js --clear",
+    "seed:interview": "node seed/seedInterviewQuestions.js",
+    "seed:interview:clear": "node seed/seedInterviewQuestions.js --clear"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-validator": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.8.3",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

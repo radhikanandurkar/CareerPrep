@@ -1,0 +1,46 @@
+/* ============================================
+   CareerPrep — Mock Interview module
+   Reuses shared tokens/classes from theme.css,
+   aptitude.css (question-text, chip, test-progress-*,
+   result-question-card) and dashboard.css (stat-card-icon).
+   ============================================ */
+
+.mock-interview-info {
+  background: var(--cp-bg-alt);
+  border: 1px solid var(--cp-border-hairline);
+  border-radius: var(--cp-radius-sm);
+  padding: 1.25rem;
+}
+
+.mock-interview-info-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.mock-interview-info-list li {
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  color: var(--cp-text-secondary);
+  padding: 0.3rem 0;
+}
+.mock-interview-info-list li i {
+  color: var(--cp-sage);
+  margin-top: 0.15rem;
+}
+
+.mock-interview-textarea {
+  resize: vertical;
+  min-height: 160px;
+  font-family: var(--cp-font-body);
+  line-height: 1.55;
+}
+
+.mock-interview-answer-review {
+  background: var(--cp-bg-alt);
+  border-radius: var(--cp-radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--cp-text-secondary);
+  white-space: pre-wrap;
+}

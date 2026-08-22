@@ -1,0 +1,173 @@
+/* ============================================
+   CareerPrep — auth pages (Login / Register)
+   Editorial split layout, built on theme.css tokens.
+   ============================================ */
+
+.auth-page {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+/* ---------- Left: editorial visual panel ---------- */
+.auth-visual {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--cp-ink);
+  color: #f8f3e7;
+  padding: 3rem 3rem;
+  width: 44%;
+  flex: none;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 992px) {
+  .auth-visual {
+    display: flex;
+  }
+}
+.auth-visual-quote {
+  font-family: var(--cp-font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  max-width: 26rem;
+}
+.auth-visual-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.auth-visual-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: rgba(248, 243, 231, 0.72);
+}
+.auth-visual-list i {
+  color: var(--cp-amber);
+  margin-top: 0.2rem;
+}
+.auth-visual-foot {
+  font-family: var(--cp-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(248, 243, 231, 0.4);
+}
+
+/* ---------- Right: form panel ---------- */
+.auth-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: var(--cp-bg);
+}
+.auth-form-wrap {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.auth-form-wrap .form-label {
+  font-size: 0.85rem;
+}
+
+/* Password input with visibility toggle */
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 2.75rem;
+}
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--cp-text-muted);
+  padding: 0.25rem 0.4rem;
+  line-height: 1;
+  font-size: 0.95rem;
+}
+.password-toggle-btn:hover {
+  color: var(--cp-text);
+}
+
+/* Password strength meter */
+.pw-strength {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+.pw-strength-bar {
+  height: 3px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--cp-border);
+  transition: background-color 160ms ease;
+}
+.pw-strength-bar.filled-weak {
+  background: var(--cp-danger);
+}
+.pw-strength-bar.filled-fair {
+  background: var(--cp-amber);
+}
+.pw-strength-bar.filled-strong {
+  background: var(--cp-sage);
+}
+.pw-strength-label {
+  font-size: 0.72rem;
+  color: var(--cp-text-muted);
+  margin-top: 0.3rem;
+  display: block;
+}
+
+/* Alerts, tuned to the CareerPrep palette instead of Bootstrap default blue/red */
+.auth-form-wrap .alert-danger {
+  background: var(--cp-danger-tint);
+  border-color: var(--cp-danger-tint);
+  color: var(--cp-danger);
+}
+.auth-form-wrap .alert-success {
+  background: var(--cp-sage-tint);
+  border-color: var(--cp-sage-tint-strong);
+  color: var(--cp-sage-dark);
+}
+[data-theme="dark"] .auth-form-wrap .alert-success {
+  color: var(--cp-sage);
+}
+
+.auth-form-wrap .form-control.is-invalid {
+  border-color: var(--cp-danger);
+  background-image: none;
+}
+.auth-form-wrap .invalid-feedback {
+  color: var(--cp-danger);
+}
+.auth-form-wrap .form-select.is-invalid {
+  border-color: var(--cp-danger);
+  background-image: none;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--cp-text-muted);
+  font-size: 0.78rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--cp-border-hairline);
+}

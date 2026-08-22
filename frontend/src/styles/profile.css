@@ -1,0 +1,87 @@
+/* ============================================
+   Profile page — reuses card-cp, chip, chip-skill, resume-tag,
+   test-progress-track/fill, readiness-mini-stat and readiness-hero from
+   the existing stylesheets. Only what's genuinely new to this page lives
+   here: the large avatar and a couple of profile-specific layout bits.
+   ============================================ */
+
+.profile-avatar-wrap {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto;
+}
+
+.profile-avatar-lg {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: var(--cp-sage);
+  color: var(--cp-text-on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  overflow: hidden;
+  border: 3px solid var(--cp-surface-raised);
+  box-shadow: var(--cp-shadow-md);
+  font-family: var(--cp-font-display);
+}
+
+.profile-avatar-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-view-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--cp-border-hairline);
+}
+.profile-view-row:last-child {
+  border-bottom: none;
+}
+.profile-view-row .profile-view-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cp-sage-tint);
+  color: var(--cp-sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-size: 0.9rem;
+}
+[data-theme="dark"] .profile-view-row .profile-view-icon {
+  color: var(--cp-sage);
+}
+.profile-view-row .profile-view-label {
+  font-family: var(--cp-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cp-text-muted);
+  margin-bottom: 0.1rem;
+  display: block;
+}
+.profile-view-row .profile-view-value {
+  font-weight: 500;
+  color: var(--cp-text);
+  word-break: break-word;
+}
+.profile-view-row .profile-view-value.empty {
+  color: var(--cp-text-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.profile-skills-empty {
+  color: var(--cp-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}

@@ -1,0 +1,243 @@
+/* ============================================
+   Student dashboard — built entirely on the
+   CareerPrep design tokens from theme.css so it
+   follows light/dark mode automatically.
+   ============================================ */
+
+.dashboard-greeting-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--cp-radius);
+  background: var(--cp-sage-tint);
+  color: var(--cp-sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .dashboard-greeting-icon {
+  color: var(--cp-sage);
+}
+
+/* ---------- Readiness hero ---------- */
+.readiness-hero {
+  background: linear-gradient(135deg, var(--cp-surface-raised) 0%, var(--cp-sage-tint) 130%);
+}
+[data-theme="dark"] .readiness-hero {
+  background: linear-gradient(135deg, var(--cp-surface-raised) 0%, var(--cp-bg-alt) 130%);
+}
+
+.readiness-gauge {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.readiness-mini-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--cp-border-hairline);
+}
+.readiness-mini-stat:last-child {
+  border-bottom: none;
+}
+.readiness-mini-stat i {
+  color: var(--cp-sage-dark);
+  font-size: 1rem;
+  width: 20px;
+}
+[data-theme="dark"] .readiness-mini-stat i {
+  color: var(--cp-sage);
+}
+.readiness-mini-stat .label {
+  color: var(--cp-text-secondary);
+  font-size: 0.9rem;
+}
+.readiness-mini-stat .value {
+  margin-left: auto;
+  font-weight: 700;
+  font-family: var(--cp-font-display);
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+  transition: transform var(--cp-duration) var(--cp-ease), box-shadow var(--cp-duration) var(--cp-ease);
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cp-shadow-lg);
+}
+
+.stat-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--cp-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.stat-card-icon--sage {
+  background: var(--cp-sage-tint);
+  color: var(--cp-sage-dark);
+}
+.stat-card-icon--amber {
+  background: var(--cp-amber-tint);
+  color: var(--cp-amber-dark);
+}
+.stat-card-icon--info {
+  background: var(--cp-info-tint);
+  color: var(--cp-info);
+}
+.stat-card-icon--danger {
+  background: var(--cp-danger-tint);
+  color: var(--cp-danger);
+}
+[data-theme="dark"] .stat-card-icon--sage { color: var(--cp-sage); }
+[data-theme="dark"] .stat-card-icon--amber { color: var(--cp-amber); }
+
+.stat-card-label {
+  color: var(--cp-text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.stat-card-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-card-suffix {
+  color: var(--cp-text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.stat-card-helper {
+  color: var(--cp-text-secondary);
+  font-size: 0.82rem;
+}
+
+/* ---------- Chart cards ---------- */
+.chart-card-title {
+  font-weight: 600;
+}
+.chart-canvas-wrap {
+  position: relative;
+  height: 220px;
+  width: 100%;
+}
+.chart-canvas-wrap--short {
+  height: 170px;
+}
+
+/* ---------- Activity timeline ---------- */
+.activity-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--cp-border-hairline);
+}
+.activity-timeline-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.activity-timeline-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.activity-timeline-dot--sage {
+  background: var(--cp-sage-tint);
+  color: var(--cp-sage-dark);
+}
+.activity-timeline-dot--amber {
+  background: var(--cp-amber-tint);
+  color: var(--cp-amber-dark);
+}
+.activity-timeline-dot--info {
+  background: var(--cp-info-tint);
+  color: var(--cp-info);
+}
+[data-theme="dark"] .activity-timeline-dot--sage { color: var(--cp-sage); }
+[data-theme="dark"] .activity-timeline-dot--amber { color: var(--cp-amber); }
+.activity-timeline-body {
+  flex-grow: 1;
+  min-width: 0;
+}
+.activity-timeline-time {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- Recommended practice ---------- */
+.recommend-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  background: var(--cp-surface);
+  transition: border-color var(--cp-duration) var(--cp-ease), transform var(--cp-duration) var(--cp-ease);
+}
+.recommend-card:hover {
+  border-color: var(--cp-sage);
+  transform: translateX(2px);
+}
+.recommend-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-amber-tint);
+  color: var(--cp-amber-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .recommend-card-icon { color: var(--cp-amber); }
+.recommend-card-title {
+  color: var(--cp-text);
+}
+.recommend-card-arrow {
+  color: var(--cp-text-muted);
+  flex-shrink: 0;
+}
+
+/* ---------- Loading skeleton ---------- */
+.skeleton-block {
+  background: linear-gradient(90deg, var(--cp-border-hairline) 25%, var(--cp-border) 50%, var(--cp-border-hairline) 75%);
+  background-size: 200% 100%;
+  animation: cp-skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--cp-radius-sm);
+}
+.skeleton-title { height: 28px; width: 260px; }
+.skeleton-subtitle { height: 16px; width: 340px; }
+.skeleton-circle { height: 160px; width: 160px; border-radius: 50%; }
+.skeleton-icon { height: 42px; width: 42px; border-radius: var(--cp-radius-sm); }
+.skeleton-line-sm { height: 12px; width: 80px; }
+.skeleton-line-lg { height: 26px; width: 60px; }
+.skeleton-chart { height: 200px; width: 100%; }
+
+@keyframes cp-skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+  }
+}

@@ -1,0 +1,258 @@
+/* ============================================
+   Admin dashboard — built entirely on the existing CareerPrep design
+   tokens (theme.css) and reuses card-cp / chip / icon-btn / stat-card
+   classes already defined for the student-facing pages.
+   ============================================ */
+
+/* ---------- Tabs ---------- */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--cp-border);
+  margin-bottom: 1.5rem;
+}
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: none;
+  background: none;
+  color: var(--cp-text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--cp-duration) var(--cp-ease), border-color var(--cp-duration) var(--cp-ease);
+  white-space: nowrap;
+}
+.admin-tab:hover {
+  color: var(--cp-text);
+}
+.admin-tab.active {
+  color: var(--cp-sage-dark);
+  border-bottom-color: var(--cp-sage);
+}
+[data-theme="dark"] .admin-tab.active {
+  color: var(--cp-sage);
+}
+.admin-tab .badge-count {
+  background: var(--cp-bg-alt);
+  color: var(--cp-text-muted);
+}
+
+/* ---------- Toolbar (search + filters + add button) ---------- */
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.admin-toolbar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  flex-grow: 1;
+}
+.admin-toolbar-filters .search-input-wrap {
+  min-width: 200px;
+  flex-grow: 1;
+  max-width: 340px;
+}
+.admin-toolbar-filters .form-select {
+  max-width: 190px;
+}
+
+/* ---------- Table ---------- */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.admin-table th {
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  color: var(--cp-text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--cp-border);
+  white-space: nowrap;
+}
+.admin-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--cp-border-hairline);
+  color: var(--cp-text);
+  vertical-align: top;
+}
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.admin-table tbody tr:hover {
+  background: var(--cp-bg-alt);
+}
+.admin-table-title {
+  font-weight: 600;
+  color: var(--cp-text);
+}
+.admin-table-sub {
+  color: var(--cp-text-muted);
+  font-size: 0.8rem;
+}
+.admin-table-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+.admin-table-actions .icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.admin-table-actions .icon-btn.danger:hover {
+  background: var(--cp-danger-tint);
+  color: var(--cp-danger);
+  border-color: var(--cp-danger-tint);
+}
+
+/* ---------- Cell truncation ---------- */
+.admin-table-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 320px;
+}
+
+/* ---------- Empty / loading state ---------- */
+.admin-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--cp-text-muted);
+}
+.admin-empty-state i {
+  font-size: 2rem;
+  color: var(--cp-border-strong);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+/* ---------- Pagination ---------- */
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--cp-border-hairline);
+  flex-wrap: wrap;
+}
+
+/* ---------- Modal ---------- */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--cp-overlay);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3vh 1rem;
+  z-index: 1050;
+  overflow-y: auto;
+}
+.admin-modal {
+  background: var(--cp-surface-raised);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  box-shadow: var(--cp-shadow-lg);
+  width: 100%;
+  max-width: 720px;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+}
+.admin-modal-sm {
+  max-width: 460px;
+}
+.admin-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid var(--cp-border-hairline);
+  flex-shrink: 0;
+}
+.admin-modal-body {
+  padding: 1.4rem;
+  overflow-y: auto;
+}
+.admin-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1rem 1.4rem;
+  border-top: 1px solid var(--cp-border-hairline);
+  flex-shrink: 0;
+}
+
+/* ---------- Repeatable sub-rows (examples, options) ---------- */
+.admin-subrow {
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  padding: 0.9rem;
+  margin-bottom: 0.75rem;
+  background: var(--cp-surface);
+  position: relative;
+}
+.admin-subrow-remove {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+/* ---------- Status pill toggle (isActive) ---------- */
+.admin-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.admin-status-pill--active {
+  background: var(--cp-sage-tint);
+  color: var(--cp-sage-dark);
+}
+[data-theme="dark"] .admin-status-pill--active {
+  color: var(--cp-sage);
+}
+.admin-status-pill--inactive {
+  background: var(--cp-bg-alt);
+  color: var(--cp-text-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-toolbar-filters .form-select {
+    max-width: none;
+  }
+  .admin-modal-body {
+    padding: 1.1rem;
+  }
+}
